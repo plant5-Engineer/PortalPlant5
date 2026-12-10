@@ -1,0 +1,29 @@
+[
+  {
+    "id": "app-01",
+    "index": "01",
+    "name": "CMMS & Work Order System",
+    "category": "OPERATIONS",
+    "description": "Pengelolaan tiket gangguan, penjadwalan Preventive Maintenance, dan riwayat aset Plant 5.",
+    "url": "https://intranet.company.local/plant5-cmms",
+    "status": "ACTIVE"
+  },
+  {
+    "id": "app-02",
+    "index": "02",
+    "name": "Asset & Utility Monitoring",
+    "category": "MONITORING",
+    "description": "Pemantauan status peralatan dan utilitas, serta kontrol stok suku cadang kritis Plant 5.",
+    "url": "https://intranet.company.local/plant5-asset",
+    "status": "ACTIVE"
+  },
+  {
+    "id": "app-03",
+    "index": "03",
+    "name": "Digital CLIT & Audit Checklist",
+    "category": "RELIABILITY",
+    "description": "Dokumentasi inspeksi rutin, standard operating checklist, dan evaluasi keandalan lini.",
+    "url": "https://intranet.company.local/plant5-clit",
+    "status": "MAINTENANCE"
+  }
+]

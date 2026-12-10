@@ -1,0 +1,40 @@
+{
+  "_note": "MOCK DATA — angka contoh untuk MODE SIMULASI. Bukan kinerja aktual Plant 5.",
+  "history": [
+    { "label": "Jul", "availability": 94.8, "pmCompliance": 91.0, "woCompletion": 86.2, "mttr": 4.1 },
+    { "label": "Agu", "availability": 95.2, "pmCompliance": 92.5, "woCompletion": 87.9, "mttr": 3.9 },
+    { "label": "Sep", "availability": 94.1, "pmCompliance": 90.4, "woCompletion": 85.0, "mttr": 4.4 },
+    { "label": "Okt", "availability": 95.6, "pmCompliance": 93.1, "woCompletion": 88.7, "mttr": 3.6 },
+    { "label": "Nov", "availability": 95.2, "pmCompliance": 93.6, "woCompletion": 89.4, "mttr": 3.5 },
+    { "label": "Des", "availability": 96.4, "pmCompliance": 92.8, "woCompletion": 88.5, "mttr": 3.2 }
+  ],
+  "periods": {
+    "monthly": {
+      "lastUpdated": "2026-12-10T08:00:00+07:00",
+      "metrics": [
+        { "id": "availability", "label": "Equipment Availability", "value": 96.4, "unit": "%", "target": 95.0, "trend": "+1.2%", "status": "ON_TARGET" },
+        { "id": "pmCompliance", "label": "PM Compliance", "value": 92.8, "unit": "%", "target": 95.0, "trend": "-0.8%", "status": "WARNING" },
+        { "id": "woCompletion", "label": "WO Completion Rate", "value": 88.5, "unit": "%", "target": 90.0, "trend": "-0.9%", "status": "WARNING" },
+        { "id": "mttr", "label": "MTTR", "value": 3.2, "unit": "jam", "target": 4.0, "trend": "-0.3 jam", "status": "ON_TARGET" }
+      ]
+    },
+    "quarterly": {
+      "lastUpdated": "2026-12-10T08:00:00+07:00",
+      "metrics": [
+        { "id": "availability", "label": "Equipment Availability", "value": 95.7, "unit": "%", "target": 95.0, "trend": "+1.0%", "status": "ON_TARGET" },
+        { "id": "pmCompliance", "label": "PM Compliance", "value": 93.2, "unit": "%", "target": 95.0, "trend": "+1.9%", "status": "WARNING" },
+        { "id": "woCompletion", "label": "WO Completion Rate", "value": 88.9, "unit": "%", "target": 90.0, "trend": "+2.5%", "status": "WARNING" },
+        { "id": "mttr", "label": "MTTR", "value": 3.4, "unit": "jam", "target": 4.0, "trend": "-0.7 jam", "status": "ON_TARGET" }
+      ]
+    },
+    "ytd": {
+      "lastUpdated": "2026-12-10T08:00:00+07:00",
+      "metrics": [
+        { "id": "availability", "label": "Equipment Availability", "value": 94.9, "unit": "%", "target": 95.0, "trend": "+0.6%", "status": "WARNING" },
+        { "id": "pmCompliance", "label": "PM Compliance", "value": 91.6, "unit": "%", "target": 95.0, "trend": "+2.2%", "status": "WARNING" },
+        { "id": "woCompletion", "label": "WO Completion Rate", "value": 84.3, "unit": "%", "target": 90.0, "trend": "+1.4%", "status": "CRITICAL" },
+        { "id": "mttr", "label": "MTTR", "value": 3.9, "unit": "jam", "target": 4.0, "trend": "-0.4 jam", "status": "ON_TARGET" }
+      ]
+    }
+  }
+}

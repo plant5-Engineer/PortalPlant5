@@ -1,0 +1,77 @@
+{
+  "lastReviewed": "2026-12-01",
+  "items": [
+    {
+      "id": "cmp-01",
+      "code": "P5-PM-2026-01",
+      "title": "Optimasi Jadwal Preventive Maintenance Lini Utama",
+      "summary": "Penyelarasan interval PM berbasis riwayat kegagalan untuk menekan downtime tak terencana.",
+      "status": "ON_TRACK",
+      "progressPercent": 68,
+      "owner": "Planner Pemeliharaan",
+      "targetDate": "2027-03-31",
+      "details": "[Contoh konten] Meninjau ulang interval PM untuk peralatan kritis berdasarkan data riwayat kerusakan 24 bulan terakhir, menghapus tugas PM yang tidak bernilai tambah, dan menambah tugas inspeksi berbasis kondisi pada titik kegagalan dominan.",
+      "referenceUrl": ""
+    },
+    {
+      "id": "cmp-02",
+      "code": "P5-AM-2026-02",
+      "title": "Program CLIT Autonomous Maintenance bersama Operator",
+      "summary": "Standardisasi Cleaning, Lubrication, Inspection, Tightening harian oleh operator area.",
+      "status": "ON_TRACK",
+      "progressPercent": 45,
+      "owner": "Koordinator TPM",
+      "targetDate": "2027-06-30",
+      "details": "[Contoh konten] Penyusunan lembar CLIT digital per mesin, pelatihan operator, dan audit kepatuhan mingguan melalui App 03.",
+      "referenceUrl": ""
+    },
+    {
+      "id": "cmp-03",
+      "code": "P5-SP-2026-03",
+      "title": "Rasionalisasi Stok Suku Cadang Kritis",
+      "summary": "Klasifikasi kekritisan suku cadang dan penetapan min–max stok berbasis lead time.",
+      "status": "COMPLETED",
+      "progressPercent": 100,
+      "owner": "Engineer Reliability",
+      "targetDate": "2026-11-30",
+      "details": "[Contoh konten] Klasifikasi ABC/VED untuk suku cadang Plant 5 dan pembaruan parameter min–max di sistem monitoring suku cadang (App 02).",
+      "referenceUrl": ""
+    },
+    {
+      "id": "cmp-04",
+      "code": "P5-RCA-2026-04",
+      "title": "Root Cause Analysis Gangguan Berulang",
+      "summary": "RCA terstruktur untuk 5 mode kegagalan dengan frekuensi tertinggi di Plant 5.",
+      "status": "ON_TRACK",
+      "progressPercent": 30,
+      "owner": "Engineer Reliability",
+      "targetDate": "2027-02-28",
+      "details": "[Contoh konten] Pemilihan kasus berdasarkan Pareto frekuensi × durasi downtime, sesi RCA lintas fungsi bersama Produksi dan QA, serta pelacakan tindakan korektif hingga verifikasi efektivitas.",
+      "referenceUrl": ""
+    },
+    {
+      "id": "cmp-05",
+      "code": "P5-UT-2026-05",
+      "title": "Monitoring Kondisi Sistem Utilitas",
+      "summary": "Perluasan titik pemantauan kondisi (vibrasi, temperatur) pada utilitas kritis.",
+      "status": "PLANNED",
+      "progressPercent": 0,
+      "owner": "Supervisor Utilitas",
+      "targetDate": "2027-09-30",
+      "details": "[Contoh konten] Identifikasi aset utilitas kritis, penetapan rute pengukuran, dan integrasi hasil ke dashboard monitoring App 02.",
+      "referenceUrl": ""
+    },
+    {
+      "id": "cmp-06",
+      "code": "P5-DOC-2026-06",
+      "title": "Digitalisasi Riwayat Perbaikan Aset",
+      "summary": "Migrasi catatan perbaikan manual ke modul riwayat aset CMMS.",
+      "status": "PLANNED",
+      "progressPercent": 0,
+      "owner": "Admin Pemeliharaan",
+      "targetDate": "2027-12-31",
+      "details": "[Contoh konten] Inventarisasi catatan perbaikan non-digital, penetapan format data minimum, dan entri bertahap ke App 01.",
+      "referenceUrl": ""
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "mission": "Menjaga keandalan, ketersediaan, dan kepatuhan seluruh aset produksi Plant 5 melalui pemeliharaan yang terencana, terukur, dan terdokumentasi.",
+  "capabilities": [
+    { "code": "PM", "label": "Preventive & Planned Maintenance" },
+    { "code": "CM", "label": "Corrective & Breakdown Response" },
+    { "code": "RE", "label": "Reliability Engineering & RCA" },
+    { "code": "UT", "label": "Utility & Facility Systems" }
+  ],
+  "members": [
+    { "id": "tm-01", "name": "Nama Personel 01", "role": "Manager Maintenance Plant 5", "areaScope": "Seluruh Area Plant 5", "photoUrl": "" },
+    { "id": "tm-02", "name": "Nama Personel 02", "role": "Planner Pemeliharaan", "areaScope": "Perencanaan & Penjadwalan PM", "photoUrl": "" },
+    { "id": "tm-03", "name": "Nama Personel 03", "role": "Engineer Reliability", "areaScope": "Analisis Kegagalan & RCA", "photoUrl": "" },
+    { "id": "tm-04", "name": "Nama Personel 04", "role": "Supervisor Utilitas", "areaScope": "Sistem Utilitas Plant 5", "photoUrl": "" },
+    { "id": "tm-05", "name": "Nama Personel 05", "role": "Koordinator TPM", "areaScope": "Autonomous Maintenance & CLIT", "photoUrl": "" },
+    { "id": "tm-06", "name": "Nama Personel 06", "role": "Koordinator Teknisi Shift", "areaScope": "Respons Gangguan Lini", "photoUrl": "" },
+    { "id": "tm-07", "name": "Nama Personel 07", "role": "Teknisi Instrumentasi", "areaScope": "Instrumentasi & Kalibrasi", "photoUrl": "" },
+    { "id": "tm-08", "name": "Nama Personel 08", "role": "Admin Pemeliharaan", "areaScope": "Dokumentasi & Konten Portal", "photoUrl": "" }
+  ]
+}

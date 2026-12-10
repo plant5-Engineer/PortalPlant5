@@ -1,0 +1,26 @@
+{
+  "location": {
+    "name": "Plant 5 — Maintenance Office",
+    "detail": "[Placeholder] Gedung / Lantai / Ruang",
+    "note": "Akses area produksi mengikuti prosedur gowning & izin kerja yang berlaku."
+  },
+  "serviceHours": "Layanan respons gangguan 24/7 melalui teknisi shift.",
+  "shifts": [
+    { "id": "s1", "label": "SHIFT 1", "hours": "07:00 – 15:00" },
+    { "id": "s2", "label": "SHIFT 2", "hours": "15:00 – 23:00" },
+    { "id": "s3", "label": "SHIFT 3", "hours": "23:00 – 07:00" },
+    { "id": "office", "label": "OFFICE HOURS", "hours": "Senin – Jumat, 08:00 – 16:00" }
+  ],
+  "contacts": [
+    { "id": "c-emergency", "label": "Darurat / Breakdown Kritis", "value": "0000", "type": "phone", "priority": "EMERGENCY" },
+    { "id": "c-shift", "label": "Teknisi Shift (Ekstensi)", "value": "0001", "type": "phone", "priority": "NORMAL" },
+    { "id": "c-office", "label": "Kantor Maintenance (Ekstensi)", "value": "0002", "type": "phone", "priority": "NORMAL" },
+    { "id": "c-email", "label": "Email Tim", "value": "maintenance.plant5@company.local", "type": "email", "priority": "NORMAL" }
+  ],
+  "escalation": [
+    "Laporkan gangguan melalui App 01 (CMMS) agar tercatat sebagai Work Order.",
+    "Jika berdampak pada batch berjalan atau keselamatan, hubungi nomor darurat.",
+    "Eskalasi ke Supervisor/Manager bila respons melebihi SLA shift."
+  ],
+  "reportAppId": "app-01"
+}
