@@ -16,8 +16,8 @@ const FETCH_TIMEOUT_MS = 10_000;
 const CACHE_PREFIX = 'plant5.kpi.cache.v1.';
 
 export const PERIODS: { id: KpiPeriod; label: string }[] = [
-  { id: 'monthly', label: 'BULANAN' },
-  { id: 'quarterly', label: 'KUARTALAN' },
+  { id: 'monthly', label: 'Bulanan' },
+  { id: 'quarterly', label: 'Kuartalan' },
   { id: 'ytd', label: 'YTD' },
 ];
 

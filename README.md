@@ -2,7 +2,12 @@
 
 Portal *frontend-only* (React + Vite + TypeScript + Tailwind CSS) sebagai gerbang akses 3 aplikasi *fullstack*,
 *dashboard* KPI *read-only*, *showcase campaign* program kerja, direktori tim, dan kanal kontak eskalasi.
-Implementasi mengacu pada PRD `v1.0` (Maintenance Plant 5 Team — Operational Portal & Landing Page).
+Implementasi mengacu pada **PRD `v1.1`** ([`docs/PRD-v1.1.md`](docs/PRD-v1.1.md); arsip [`v1.0`](docs/PRD-v1.0.md)).
+
+Tampilan v1.1 (`F3 · S2 · LCD · BENTO · Z2`): *bento grid* satu halaman, modul bersudut 22 px dengan *glow edge*,
+angka KPI bergaya LCD *seven-segment*, *zoom* 6% pada kotak yang disorot (kotak lain meredup, kecuali Warning/Critical),
+dan navigasi pintasan *sticky* yang membesar saat *hover*. Font: Sora, Inter, IBM Plex Mono, DSEG7 Classic (OFL, *self-hosted*).
+Halaman perbandingan gaya yang menjadi dasar keputusan ada di [`design/style-lab/`](design/style-lab/).
 
 ## Menjalankan
 
@@ -102,9 +107,11 @@ location /plant5/ {
 src/
 ├── config/          # konten & data (JSON)
 ├── services/        # kpiService.ts — adapter fetch, validasi kontrak, cache, mock
-├── hooks/           # useKpiFeed.ts — state machine KPI + polling Page Visibility
-├── components/      # Navbar, AppGateway, KpiDashboard, TrendChart, CampaignSection, Modal,
-│                    # TeamSection, ContactSection, Footer, ErrorBoundary, Toast, StatusBadge
+├── hooks/           # useKpiFeed.ts (state machine KPI + polling), KpiFeedContext.tsx, useReveal.ts
+├── components/      # Navbar, AppGateway (+Snapshot), KpiDashboard (KpiCluster), TrendChart (TrendTile),
+│                    # CampaignSection, TeamSection, ContactSection, Modal, Footer, ErrorBoundary, Toast, StatusBadge
 ├── lib/             # format, clipboard, loader konfigurasi
-└── styles/tokens.css  # token desain Precision Telemetry
+└── styles/tokens.css  # token desain Precision Telemetry v1.1
 ```
+
+> Angka KPI bergaya LCD memakai titik sebagai pemisah desimal (`96.4`) karena font *seven-segment* tidak memiliki koma.

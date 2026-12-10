@@ -29,8 +29,8 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   const copy = useCallback(
     async (value: string, label: string) => {
       const ok = await copyText(value);
-      if (ok) show(`${label} DISALIN — ${value}`);
-      else show(`GAGAL MENYALIN ${label}. Salin manual: ${value}`, 'err');
+      if (ok) show(`${label} disalin — ${value}`);
+      else show(`Gagal menyalin ${label}. Salin manual: ${value}`, 'err');
     },
     [show],
   );
@@ -49,7 +49,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
         {toast && (
           <div
             key={toast.id}
-            className={`pointer-events-auto flex max-w-xl items-start gap-3 border bg-surface px-4 py-3 font-mono text-[0.8125rem] text-ink shadow-[0_12px_32px_rgba(0,0,0,0.45)] [animation:toast-in_160ms_ease-out] ${
+            className={`pointer-events-auto flex max-w-xl items-start gap-3 rounded-xl border bg-surface px-4 py-3 font-mono text-[0.8125rem] text-ink shadow-[0_12px_32px_rgba(0,0,0,0.45)] [animation:toast-in_160ms_ease-out] ${
               toast.tone === 'ok' ? 'border-accent' : 'border-err'
             }`}
           >
