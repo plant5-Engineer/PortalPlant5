@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="id" data-font="f1" data-surface="s1" data-digits="lcd">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Style Lab — Portal Plant 5 v1.1</title>
+<meta name="claude:search" content="Halaman perbandingan gaya visual untuk portal operasional tim pemeliharaan pabrik. Pengguna memilih kombinasi font, gaya blok, dan tampilan angka KPI, lalu mencoba efek hover, glow, dan animasi pada kartu aplikasi, tombol, kartu KPI bergaya display LCD seven-segment, grafik tren, dan progress bar. Tampilan gelap bergaya panel instrumen industri. Mirip design system playground atau style guide.">
+<meta name="robots" content="noindex, nofollow">
+<style>
+/*
+VOICE   Calm, precise control-room instrument for management: expressive but never noisy.
+IDEA    A modular instrument rack: each block is a hardware module; KPIs read like backlit LCD meters.
+PICTURE The KPI row of LCD meters, glowing only where status needs attention.
+COLOUR  Deep slate #0F1419 field, teal #2DD4BF accent, status emerald / amber / red reserved for state.
+TYPE    Switchable sets (F0 current, F1 Geist, F2 Space Grotesk, F3 Sora) + DSEG7 for LCD digits.
+LAYOUT  Sticky control bar, then specimens in portal order: hero, gateway, buttons, KPI, trend, campaign.
+*/
+@font-face{font-family:"Geist";src:url(fonts/geist-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Geist Mono";src:url(fonts/geist-mono-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Space Grotesk";src:url(fonts/space-grotesk-latin-wght-normal.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url(fonts/jetbrains-mono-latin-wght-normal.woff2) format("woff2");font-weight:100 800;font-display:swap}
+@font-face{font-family:"Sora";src:url(fonts/sora-latin-wght-normal.woff2) format("woff2");font-weight:100 800;font-display:swap}
+@font-face{font-family:"Inter";src:url(fonts/inter-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url(fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url(fonts/ibm-plex-mono-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Oswald";src:url(fonts/oswald-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Oswald";src:url(fonts/oswald-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Space Mono";src:url(fonts/space-mono-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Space Mono";src:url(fonts/space-mono-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"DSEG7";src:url(fonts/dseg7-classic-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:block}
+
+:root{
+  color-scheme:dark;
+  --canvas:#0F1419;--surface:#171F26;--raised:#1C252E;--ink:#EDF2F7;--muted:#94A3B8;
+  --hair:rgba(237,242,247,.12);--accent:#2DD4BF;--accent2:#5EEAD4;
+  --ok:#34D399;--warn:#F59E0B;--err:#EF4444;--err-t:#F87171;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+/* ---------- Font sets ---------- */
+[data-font=f0]{--f-display:"Oswald","Arial Narrow",sans-serif;--f-body:"Inter",system-ui,sans-serif;--f-mono:"Space Mono",monospace;--d-case:uppercase;--d-weight:500;--d-track:.02em;--l-case:uppercase;--l-track:.16em}
+[data-font=f1]{--f-display:"Geist",system-ui,sans-serif;--f-body:"Geist",system-ui,sans-serif;--f-mono:"Geist Mono",ui-monospace,monospace;--d-case:none;--d-weight:600;--d-track:-.035em;--l-case:none;--l-track:.01em}
+[data-font=f2]{--f-display:"Space Grotesk",system-ui,sans-serif;--f-body:"Inter",system-ui,sans-serif;--f-mono:"JetBrains Mono",ui-monospace,monospace;--d-case:none;--d-weight:600;--d-track:-.03em;--l-case:none;--l-track:.01em}
+[data-font=f3]{--f-display:"Sora",system-ui,sans-serif;--f-body:"Inter",system-ui,sans-serif;--f-mono:"IBM Plex Mono",ui-monospace,monospace;--d-case:none;--d-weight:600;--d-track:-.03em;--l-case:none;--l-track:.01em}
+/* ---------- Surface styles ---------- */
+[data-surface=s0]{--r:0px;--rb:0px;--rp:0px;--gap:0px;--lift:0px;--glow-hover:0;--glow-status:0;--ambient:0}
+[data-surface=s1]{--r:16px;--rb:10px;--rp:999px;--gap:16px;--lift:-3px;--glow-hover:1;--glow-status:.55;--ambient:1}
+[data-surface=s2]{--r:22px;--rb:12px;--rp:999px;--gap:20px;--lift:-4px;--glow-hover:1;--glow-status:.85;--glow-rest:.28;--ambient:1}
+
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:150px}
+body{margin:0;background:var(--canvas);color:var(--ink);font:16px/1.55 var(--f-body);overflow-x:clip;-webkit-font-smoothing:antialiased}
+.bg{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:var(--ambient);transition:opacity .6s;
+  background:
+   radial-gradient(900px 520px at 8% -8%,rgba(45,212,191,.13),transparent 60%),
+   radial-gradient(800px 600px at 105% 110%,rgba(30,64,110,.35),transparent 60%),
+   linear-gradient(rgba(237,242,247,.025) 1px,transparent 1px) 0 0/48px 48px,
+   linear-gradient(90deg,rgba(237,242,247,.025) 1px,transparent 1px) 0 0/48px 48px;
+  -webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 40%,transparent 85%);mask-image:radial-gradient(ellipse at 50% 30%,#000 40%,transparent 85%)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.mono{font-family:var(--f-mono)}
+.lbl{font:500 12px/1.3 var(--f-mono);letter-spacing:var(--l-track);text-transform:var(--l-case);color:var(--muted)}
+.disp{font-family:var(--f-display);font-weight:var(--d-weight);letter-spacing:var(--d-track);text-transform:var(--d-case);line-height:1.02;margin:0;text-wrap:balance}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* ---------- Control bar ---------- */
+.bar{position:sticky;top:0;z-index:20;background:rgba(15,20,25,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--hair)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:flex-end;padding-top:12px;padding-bottom:12px}
+.bar h1{font:600 15px/1.2 var(--f-body);margin:0 0 2px;width:100%;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.bar h1 small{font:400 12px var(--f-mono);color:var(--muted)}
+fieldset{border:0;margin:0;padding:0}
+legend{font:500 11px/1 var(--f-mono);color:var(--muted);margin-bottom:6px;padding:0}
+.seg{display:flex;border:1px solid var(--hair);border-radius:10px;overflow:hidden;background:rgba(23,31,38,.7)}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{font:500 13px/1 var(--f-body);color:var(--muted);padding:0 12px;min-height:40px;display:flex;align-items:center;cursor:pointer;white-space:nowrap;border-left:1px solid var(--hair);transition:background .2s,color .2s}
+.seg label:first-of-type{border-left:0}
+.seg input:checked+label{background:var(--ink);color:var(--canvas)}
+.seg input:focus-visible+label{outline:2px solid var(--accent);outline-offset:-2px}
+.seg label:hover{color:var(--ink)}
+.seg input:checked+label:hover{color:var(--canvas)}
+.code{margin-left:auto;display:flex;gap:8px;align-items:center}
+.code output{font:600 14px var(--f-mono);color:var(--accent);padding:0 12px;min-height:40px;display:flex;align-items:center;border:1px dashed rgba(45,212,191,.5);border-radius:10px;white-space:nowrap}
+.tool{font:500 13px var(--f-body);color:var(--ink);background:transparent;border:1px solid var(--hair);border-radius:10px;min-height:40px;padding:0 12px;cursor:pointer;white-space:nowrap}
+.tool:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ---------- Specimen sections ---------- */
+.spec{padding:44px 0 8px}
+.spec-h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;align-items:baseline;margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--hair)}
+.spec-h h2{font:600 13px var(--f-mono);margin:0;color:var(--ink)}
+.spec-h h2 span{color:var(--accent);margin-right:8px}
+.spec-h p{margin:0;font-size:13px;color:var(--muted);max-width:640px}
+.grid{display:grid;gap:var(--gap)}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+[data-surface=s0] .grid{gap:1px;background:var(--hair);border:1px solid var(--hair)}
+@media(max-width:1000px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(2,minmax(0,1fr))}.g3>:last-child{grid-column:span 2}}
+@media(max-width:620px){.g3,.g4{grid-template-columns:minmax(0,1fr)}.g3>:last-child{grid-column:auto}.code{margin-left:0;flex-wrap:wrap}.bar{position:static}.bar fieldset{width:100%}.seg{overflow-x:auto;scrollbar-width:none}.seg label{flex:none}html{scroll-padding-top:16px}}
+
+/* ---------- Card / module ---------- */
+.card{position:relative;isolation:isolate;border-radius:var(--r);padding:22px;color:var(--ink);
+  border:1px solid transparent;
+  background:
+    linear-gradient(180deg,#1A232B,#151C22) padding-box,
+    linear-gradient(160deg,rgba(237,242,247,.20),rgba(237,242,247,.05) 38%,rgba(237,242,247,.04) 70%,rgba(45,212,191,.22)) border-box;
+  transition:transform .35s var(--ease),background .3s;
+  --gc:45,212,191}
+.card::after{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;z-index:-1;opacity:0;
+  box-shadow:0 0 0 1px rgba(var(--gc),.75),0 0 30px -4px rgba(var(--gc),.55),0 18px 40px -18px rgba(var(--gc),.45);
+  transition:opacity .35s var(--ease)}
+.card::after{opacity:var(--glow-rest,0)}
+[data-surface=s2] .card::before{content:"";position:absolute;inset:6px;border-radius:calc(var(--r) - 6px);pointer-events:none;z-index:-1;
+  border:1px solid rgba(237,242,247,.05);box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+[data-surface=s0] .card{border:0;background:var(--canvas)}
+[data-surface=s0] .card:hover{background:var(--surface)}
+[data-surface=s2] .card{padding:24px;
+  background:
+    radial-gradient(120% 80% at 0% 0%,rgba(45,212,191,.07),transparent 55%) padding-box,
+    linear-gradient(180deg,#1B252E,#131A20) padding-box,
+    linear-gradient(160deg,rgba(237,242,247,.28),rgba(237,242,247,.06) 35%,rgba(237,242,247,.03) 70%,rgba(45,212,191,.35)) border-box;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 24px 48px -28px rgba(0,0,0,.9)}
+.card[data-status=warn]{--gc:245,158,11}
+.card[data-status=err]{--gc:239,68,68}
+.card[data-status=warn]::after,.card[data-status=err]::after,.card[data-status=maint]::after{opacity:var(--glow-status)}
+.card[data-status=maint]{--gc:245,158,11}
+@media(hover:hover){
+  .card.hov:hover{transform:translateY(var(--lift))}
+  .card.hov:hover::after{opacity:var(--glow-hover)}
+}
+.card.hov{cursor:default}
+
+/* Hero */
+.hero{padding:30px 0 6px}
+.hero .lbl{color:var(--accent)}
+.hero h2{font-size:clamp(40px,6.2vw,78px);margin-top:12px}
+.hero h2 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:620px;color:var(--muted);font-size:17px;margin:14px 0 0}
+.fontline{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:18px}
+.fontline span{font:500 12px var(--f-mono);color:var(--muted);border:1px solid var(--hair);border-radius:var(--rp);padding:4px 10px}
+.fontline b{color:var(--ink);font-weight:600}
+
+/* App card */
+.app-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.idx{font:600 14px var(--f-mono);color:var(--accent)}
+.idx i{font-style:normal;color:var(--muted);font-weight:400}
+.badge{flex:none;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font:600 11px/1 var(--f-mono);letter-spacing:var(--l-track);text-transform:var(--l-case);padding:6px 9px;border-radius:var(--rp);border:1px solid}
+.badge::before{content:"";flex:none;width:6px;height:6px;border-radius:var(--rp);background:currentColor}
+.b-ok{color:var(--ok);border-color:rgba(52,211,153,.45);background:rgba(52,211,153,.08)}
+.b-warn{color:var(--warn);border-color:rgba(245,158,11,.5);background:rgba(245,158,11,.08)}
+.b-err{color:var(--err-t);border-color:rgba(239,68,68,.55);background:rgba(239,68,68,.08)}
+.b-acc{color:var(--accent);border-color:rgba(45,212,191,.45);background:rgba(45,212,191,.08)}
+.b-mut{color:var(--muted);border-color:var(--hair)}
+.live::before{animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(52,211,153,.6)}50%{box-shadow:0 0 0 5px rgba(52,211,153,0)}}
+.app h3{font-family:var(--f-display);font-weight:var(--d-weight);letter-spacing:var(--d-track);text-transform:var(--d-case);font-size:24px;line-height:1.1;margin:16px 0 8px}
+.app p{color:var(--muted);font-size:14.5px;margin:0 0 14px}
+.url{font:12px var(--f-mono);color:var(--muted);margin-bottom:16px;overflow-wrap:anywhere}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+
+/* Buttons */
+.btn{--bh:46px;position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:var(--bh);padding:0 18px;border-radius:var(--rb);
+  font:600 14px var(--f-body);white-space:nowrap;cursor:pointer;border:1px solid transparent;text-decoration:none;
+  transition:transform .25s var(--ease),box-shadow .3s var(--ease),background .25s,border-color .25s,color .25s}
+[data-font=f0] .btn{font:700 13px var(--f-mono);letter-spacing:.08em;text-transform:uppercase}
+.btn .br{display:none;opacity:.7}
+[data-font=f0] .btn .br{display:inline}
+.btn .arr{display:inline-block;transition:transform .3s var(--ease)}
+.btn-p{flex:1 1 auto;color:#06201C;background:linear-gradient(180deg,#3FE0CB,#22C3AE);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 1px 0 rgba(0,0,0,.3)}
+[data-surface=s0] .btn-p{background:var(--accent);box-shadow:none}
+.btn-p::before{content:"";position:absolute;top:0;bottom:0;left:-60%;width:45%;transform:skewX(-20deg) translateX(0);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);opacity:0}
+.btn-g{color:var(--ink);background:rgba(23,31,38,.6);border-color:var(--hair)}
+.btn-d{color:var(--muted);background:var(--surface);border-color:var(--hair);cursor:not-allowed}
+@media(hover:hover){
+  .btn-p:hover{transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 0 0 1px rgba(45,212,191,.5),0 8px 26px -6px rgba(45,212,191,.65)}
+  [data-surface=s0] .btn-p:hover{transform:none;box-shadow:none;background:var(--ink)}
+  .btn-p:hover::before{animation:shine .8s var(--ease) 1}
+  [data-surface=s0] .btn-p:hover::before{animation:none}
+  .btn:hover .arr{transform:translate(2px,-2px)}
+  .btn-g:hover{border-color:var(--accent);color:var(--accent);box-shadow:inset 0 0 18px -6px rgba(45,212,191,.45)}
+  [data-surface=s0] .btn-g:hover{box-shadow:none}
+}
+.btn:not(.btn-d):active{transform:scale(.98)}
+@keyframes shine{0%{opacity:1;transform:skewX(-20deg) translateX(0)}100%{opacity:1;transform:skewX(-20deg) translateX(420%)}}
+.btnpad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.btnpad .cell{display:flex;flex-direction:column;gap:8px}
+.btnpad .btn{width:100%}
+@media(max-width:800px){.btnpad{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* KPI + LCD */
+.kpi-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;min-height:44px}
+.kpi-head .name{font:600 13px/1.35 var(--f-body);color:var(--ink)}
+[data-font=f0] .kpi-head .name{font:400 11px/1.4 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.meter{position:relative;margin:14px 0 16px;display:flex;align-items:flex-end;justify-content:space-between;gap:8px;min-height:88px}
+.digits{position:relative;display:inline-block;line-height:1;font-variant-numeric:tabular-nums}
+.digits .v{position:relative;font-family:var(--f-display);font-weight:var(--d-weight);letter-spacing:var(--d-track);font-size:clamp(46px,4.6vw,60px)}
+.digits .ghost{display:none}
+.unit{font:500 15px var(--f-mono);color:var(--muted);padding-bottom:6px}
+[data-digits=lcd] .meter{padding:16px 16px 14px;border-radius:calc(var(--r) * .6);overflow:hidden;
+  background:linear-gradient(180deg,#07100E,#0B1613);
+  box-shadow:inset 0 2px 8px rgba(0,0,0,.75),inset 0 0 0 1px rgba(255,255,255,.04),0 1px 0 rgba(255,255,255,.04)}
+[data-digits=lcd] .meter::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(80% 90% at 30% 50%,rgba(var(--gc),.10),transparent 70%)}
+[data-digits=lcd] .meter::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 1px,transparent 1px 3px);mix-blend-mode:multiply}
+[data-digits=lcd] .digits .v,[data-digits=lcd] .digits .ghost{font-family:"DSEG7",monospace;font-weight:700;font-size:clamp(38px,3.7vw,50px);letter-spacing:.02em;text-transform:none}
+[data-digits=lcd] .digits .v{color:rgb(var(--lc));text-shadow:0 0 6px rgba(var(--lc),.55),0 0 22px rgba(var(--lc),.25)}
+[data-digits=lcd] .digits .ghost{display:block;position:absolute;right:0;top:0;color:rgba(var(--lc),.07)}
+[data-digits=lcd] .unit{color:rgba(var(--lc),.8);position:relative}
+.kpi{--lc:52,211,153}
+.kpi[data-status=warn]{--lc:245,158,11}
+.kpi[data-status=err]{--lc:248,113,113}
+.kpi dl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0;padding-top:12px;border-top:1px solid var(--hair)}
+.kpi dt{font:500 11px var(--f-mono);color:var(--muted);letter-spacing:var(--l-track);text-transform:var(--l-case)}
+.kpi dd{margin:3px 0 0;font:600 14px var(--f-mono);font-variant-numeric:tabular-nums}
+.note{font-size:13px;color:var(--muted);margin:12px 0 0}
+.note b{color:var(--ink);font-weight:600}
+
+/* Chart */
+.chart-card{padding:20px 20px 12px}
+.chart-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:baseline;margin-bottom:8px}
+.chart-top h3{font-family:var(--f-display);font-weight:var(--d-weight);letter-spacing:var(--d-track);text-transform:var(--d-case);font-size:20px;margin:0}
+.fig{position:relative;height:260px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fig .line{fill:none;stroke:var(--accent);stroke-width:2.25;stroke-linejoin:round;stroke-linecap:round}
+[data-surface=s1] .fig .line,[data-surface=s2] .fig .line{filter:drop-shadow(0 0 6px rgba(45,212,191,.55))}
+[data-surface=s0] .fig .area{display:none}
+
+/* Campaign */
+.camp{display:grid;grid-template-columns:56px minmax(0,1fr) minmax(160px,260px) auto;gap:8px 24px;align-items:center}
+.camp + .camp{margin-top:var(--gap)}
+[data-surface=s0] .camp + .camp{margin-top:0}
+.camp .n{font-family:var(--f-display);font-weight:300;font-size:38px;color:var(--accent);line-height:1}
+.camp h3{font-family:var(--f-display);font-weight:var(--d-weight);letter-spacing:var(--d-track);text-transform:var(--d-case);font-size:20px;margin:6px 0 2px;line-height:1.15}
+.camp p{margin:0;color:var(--muted);font-size:14px}
+.camp .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.prog{display:flex;align-items:center;gap:12px}
+.track{position:relative;flex:1;height:8px;border-radius:var(--rp);background:#0B1116;box-shadow:inset 0 1px 2px rgba(0,0,0,.6);overflow:hidden}
+.fill{position:absolute;inset:0 auto 0 0;width:0;border-radius:inherit;background:linear-gradient(90deg,rgba(var(--pc),.55),rgb(var(--pc)));box-shadow:0 0 12px rgba(var(--pc),.6);transition:width 1s var(--ease) .15s}
+[data-surface=s0] .fill{background:rgb(var(--pc));box-shadow:none}
+.in .fill{width:var(--p)}
+.pct{font:600 14px var(--f-mono);width:44px;text-align:right;font-variant-numeric:tabular-nums}
+.det{font:600 13px var(--f-mono);color:var(--accent);white-space:nowrap;transition:transform .3s var(--ease)}
+@media(hover:hover){.camp:hover .det{transform:translateX(4px)}}
+@media(max-width:760px){.camp{grid-template-columns:44px minmax(0,1fr)}.camp .prog,.camp .det{grid-column:1/-1}.camp .n{font-size:30px}}
+
+/* Reveal */
+.rv{opacity:0;transform:translateY(14px)}
+.rv.in{opacity:1;transform:none;transition:opacity .55s var(--ease) calc(var(--i,0) * 70ms),transform .55s var(--ease) calc(var(--i,0) * 70ms)}
+.card.rv.in.hov{transition:opacity .55s var(--ease) calc(var(--i,0) * 70ms),transform .35s var(--ease)}
+
+.decide{margin:48px 0 64px;padding:22px;border:1px dashed rgba(45,212,191,.45);border-radius:var(--r)}
+.decide h2{font:600 18px var(--f-body);margin:0 0 8px}
+.decide ol{margin:8px 0 0;padding-left:20px;color:var(--muted);font-size:15px}
+.decide li{margin:4px 0}
+.decide code{font-family:var(--f-mono);color:var(--accent)}
+footer{border-top:1px solid var(--hair);padding:18px 0 40px;font:12px var(--f-mono);color:var(--muted)}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+
+<header class="bar">
+  <div class="wrap">
+    <h1>Style Lab — Portal Plant 5 <small>Usulan PRD v1.1 · data contoh</small></h1>
+    <fieldset>
+      <legend>Tipografi</legend>
+      <div class="seg" id="seg-font">
+        <input type="radio" name="font" id="f0" value="f0"><label for="f0">F0 Saat ini</label>
+        <input type="radio" name="font" id="f1" value="f1" checked><label for="f1">F1 Geist</label>
+        <input type="radio" name="font" id="f2" value="f2"><label for="f2">F2 Space Grotesk</label>
+        <input type="radio" name="font" id="f3" value="f3"><label for="f3">F3 Sora</label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Gaya blok</legend>
+      <div class="seg" id="seg-surface">
+        <input type="radio" name="surface" id="s0" value="s0"><label for="s0">S0 Tajam (v1.0)</label>
+        <input type="radio" name="surface" id="s1" value="s1" checked><label for="s1">S1 Soft Glow</label>
+        <input type="radio" name="surface" id="s2" value="s2"><label for="s2">S2 Instrument</label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Angka KPI</legend>
+      <div class="seg" id="seg-digits">
+        <input type="radio" name="digits" id="dl" value="lcd" checked><label for="dl">LCD</label>
+        <input type="radio" name="digits" id="dm" value="mono"><label for="dm">Font biasa</label>
+      </div>
+    </fieldset>
+    <div class="code">
+      <button class="tool" type="button" id="replay">↻ Putar ulang animasi</button>
+      <output id="combo" aria-live="polite">F1 · S1 · LCD</output>
+      <button class="tool" type="button" id="copy">Salin kode</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero rv" style="--i:0">
+    <div class="lbl">◆ Plant 05 — Operational portal</div>
+    <h2 class="disp">Reliability &amp; Maintenance <em>Hub</em></h2>
+    <p>Satu pintu untuk tiga aplikasi pemeliharaan, telemetri kinerja, dan program kerja Plant 5.</p>
+    <div class="fontline" id="fontline"></div>
+  </section>
+
+  <section class="spec">
+    <div class="spec-h"><h2><span>01</span>Gateway aplikasi</h2><p>Arahkan mouse ke kartu: kartu terangkat dan tepinya bercahaya. Kartu dalam pemeliharaan bercahaya kuning permanen di S1/S2.</p></div>
+    <div class="grid g3">
+      <article class="card hov app rv" style="--i:0">
+        <div class="app-top"><span class="idx">01 <i>/ 03</i></span><span class="badge b-ok">Active</span></div>
+        <h3>CMMS &amp; Work Order</h3>
+        <p>Tiket gangguan, jadwal preventive maintenance, dan riwayat aset Plant 5.</p>
+        <div class="url">↳ intranet.company.local/plant5-cmms</div>
+        <div class="row"><a class="btn btn-p" href="#" onclick="return false"><span class="br">[</span>Buka aplikasi <span class="arr">↗</span><span class="br">]</span></a><button class="btn btn-g" type="button"><span class="br">[</span>Salin URL<span class="br">]</span></button></div>
+      </article>
+      <article class="card hov app rv" style="--i:1">
+        <div class="app-top"><span class="idx">02 <i>/ 03</i></span><span class="badge b-ok">Active</span></div>
+        <h3>Asset &amp; Utility Monitoring</h3>
+        <p>Status peralatan, utilitas, dan stok suku cadang kritis.</p>
+        <div class="url">↳ intranet.company.local/plant5-asset</div>
+        <div class="row"><a class="btn btn-p" href="#" onclick="return false"><span class="br">[</span>Buka aplikasi <span class="arr">↗</span><span class="br">]</span></a><button class="btn btn-g" type="button"><span class="br">[</span>Salin URL<span class="br">]</span></button></div>
+      </article>
+      <article class="card hov app rv" data-status="maint" style="--i:2">
+        <div class="app-top"><span class="idx">03 <i>/ 03</i></span><span class="badge b-warn">Maintenance</span></div>
+        <h3>Digital CLIT &amp; Audit</h3>
+        <p>Inspeksi rutin, checklist standar, dan evaluasi keandalan lini.</p>
+        <div class="url">↳ intranet.company.local/plant5-clit</div>
+        <div class="row"><button class="btn btn-d" type="button" disabled><span class="br">[</span>Dalam pemeliharaan<span class="br">]</span></button><button class="btn btn-g" type="button"><span class="br">[</span>Salin URL<span class="br">]</span></button></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="spec">
+    <div class="spec-h"><h2><span>02</span>Tombol</h2><p>Hover tombol utama: naik 1px, cahaya teal, kilau menyapu sekali, panah bergeser. Klik dan tahan: tombol mengecil sedikit (juga terasa di layar sentuh).</p></div>
+    <div class="btnpad rv" style="--i:0">
+      <div class="cell"><span class="lbl">Utama</span><a class="btn btn-p" href="#" onclick="return false"><span class="br">[</span>Buka aplikasi <span class="arr">↗</span><span class="br">]</span></a></div>
+      <div class="cell"><span class="lbl">Sekunder</span><button class="btn btn-g" type="button"><span class="br">[</span>Refresh<span class="br">]</span></button></div>
+      <div class="cell"><span class="lbl">Nonaktif</span><button class="btn btn-d" type="button" disabled><span class="br">[</span>Dalam pemeliharaan<span class="br">]</span></button></div>
+      <div class="cell"><span class="lbl">Badge status</span><div class="row"><span class="badge b-ok live">Live data</span><span class="badge b-warn">Simulasi</span></div></div>
+    </div>
+  </section>
+
+  <section class="spec">
+    <div class="spec-h"><h2><span>03</span>Telemetri KPI</h2><p>Mode LCD: angka seven-segment dengan segmen mati samar di belakangnya, scanline, dan cahaya sesuai status. Kartu Warning dan Critical bercahaya permanen. Di S2 semua modul juga punya cahaya tepi teal tipis sebagai aksen; nilai apakah ini mengaburkan sinyal status.</p></div>
+    <div class="grid g4" id="kpis"></div>
+    <p class="note" id="lcdnote"><b>Catatan mode LCD:</b> font seven-segment tidak memiliki karakter koma, sehingga desimal ditulis dengan titik (<span class="mono">96.4</span>), seperti di panel instrumen. Bagian lain portal tetap memakai format Indonesia (<span class="mono">96,4</span>).</p>
+  </section>
+
+  <section class="spec">
+    <div class="spec-h"><h2><span>04</span>Grafik tren</h2><p>Garis tergambar dari kiri ke kanan saat terlihat; di S1/S2 garis diberi cahaya dan area gradasi.</p></div>
+    <div class="card chart-card rv" style="--i:0">
+      <div class="chart-top"><h3>Equipment availability, 6 bulan</h3><span class="lbl">— aktual · ┅ target 95%</span></div>
+      <div class="fig" id="fig"><svg id="chart" role="img" aria-label="Grafik tren equipment availability Juli sampai Desember"></svg></div>
+    </div>
+  </section>
+
+  <section class="spec">
+    <div class="spec-h"><h2><span>05</span>Program kerja</h2><p>Progress bar terisi saat terlihat. Hover baris: tautan Detail bergeser.</p></div>
+    <div id="camps"></div>
+  </section>
+
+  <section class="decide">
+    <h2>Cara memberi keputusan</h2>
+    <ol>
+      <li>Coba semua kombinasi; buka juga halaman ini di laptop presentasi atau monitor yang akan dipakai manajemen.</li>
+      <li>Klik <b>Salin kode</b> pada kombinasi favorit, lalu kirimkan kodenya (contoh <code>F1 · S2 · LCD</code>).</li>
+      <li>Boleh mencampur: misalnya “font F2, blok S1, tapi glow S2 untuk kartu KPI”.</li>
+    </ol>
+  </section>
+</main>
+<footer><div class="wrap">Style Lab · Semua angka, nama aplikasi, dan program kerja adalah data contoh, bukan kinerja aktual Plant 5.</div></footer>
+
+<script>
+{
+  const root = document.documentElement;
+  const FONTS = {
+    f0: ['Oswald', 'Inter', 'Space Mono'],
+    f1: ['Geist', 'Geist', 'Geist Mono'],
+    f2: ['Space Grotesk', 'Inter', 'JetBrains Mono'],
+    f3: ['Sora', 'Inter', 'IBM Plex Mono'],
+  };
+  const KPIS = [
+    { name: 'Equipment Availability', v: 96.4, unit: '%', target: '95,0 %', delta: '+1,2%', st: 'ok' },
+    { name: 'PM Compliance', v: 92.8, unit: '%', target: '95,0 %', delta: '−0,8%', st: 'warn' },
+    { name: 'WO Completion Rate', v: 84.3, unit: '%', target: '90,0 %', delta: '−2,1%', st: 'err' },
+    { name: 'MTTR', v: 3.2, unit: 'jam', target: '≤ 4,0 jam', delta: '−0,3 jam', st: 'ok' },
+  ];
+  const ST = { ok: ['b-ok', 'On target'], warn: ['b-warn', 'Warning'], err: ['b-err', 'Critical'] };
+  const CAMPS = [
+    { n: '01', code: 'P5-PM-2026-01', t: 'Optimasi jadwal preventive maintenance lini utama', s: 'Interval PM berbasis riwayat kegagalan.', p: 68, st: ['b-ok', 'On track'], c: '52,211,153' },
+    { n: '02', code: 'P5-SP-2026-03', t: 'Rasionalisasi stok suku cadang kritis', s: 'Klasifikasi kekritisan dan min–max berbasis lead time.', p: 100, st: ['b-acc', 'Completed'], c: '45,212,191' },
+    { n: '03', code: 'P5-UT-2026-05', t: 'Monitoring kondisi sistem utilitas', s: 'Titik pemantauan vibrasi dan temperatur utilitas kritis.', p: 12, st: ['b-mut', 'Planned'], c: '148,163,184' },
+  ];
+  const HIST = [['Jul', 94.8], ['Agu', 95.2], ['Sep', 94.1], ['Okt', 95.6], ['Nov', 95.2], ['Des', 96.4]];
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  document.getElementById('kpis').innerHTML = KPIS.map((k, i) => `
+    <article class="card hov kpi rv" data-status="${k.st}" style="--i:${i}" data-v="${k.v}">
+      <div class="kpi-head"><span class="name">${esc(k.name)}</span><span class="badge ${ST[k.st][0]}">${ST[k.st][1]}</span></div>
+      <div class="meter"><span class="digits"><span class="ghost" aria-hidden="true"></span><span class="v"></span></span><span class="unit">${esc(k.unit)}</span></div>
+      <dl><div><dt>Target</dt><dd>${esc(k.target)}</dd></div><div><dt>Δ periode lalu</dt><dd>${esc(k.delta)}</dd></div></dl>
+    </article>`).join('');
+
+  document.getElementById('camps').innerHTML = CAMPS.map((c, i) => `
+    <article class="card hov camp rv" style="--i:${i}">
+      <span class="n">${c.n}</span>
+      <div><div class="meta"><span class="lbl">${esc(c.code)}</span><span class="badge ${c.st[0]}">${c.st[1]}</span></div><h3>${esc(c.t)}</h3><p>${esc(c.s)}</p></div>
+      <div class="prog"><div class="track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${c.p}" aria-label="Progres"><div class="fill" style="--p:${c.p}%;--pc:${c.c}"></div></div><span class="pct">${c.p}%</span></div>
+      <span class="det">Detail →</span>
+    </article>`).join('');
+
+  /* Number formatting: LCD uses '.', otherwise id-ID ',' */
+  const fmt = (v) => {
+    const s = v.toFixed(1);
+    return root.dataset.digits === 'lcd' ? s : s.replace('.', ',');
+  };
+  const setDigits = (card, value) => {
+    const s = fmt(value);
+    card.querySelector('.v').textContent = s;
+    card.querySelector('.ghost').textContent = s.replace(/\d/g, '8');
+  };
+  const countUp = (card) => {
+    const target = Number(card.dataset.v);
+    if (reduce) return setDigits(card, target);
+    const t0 = performance.now();
+    const step = (t) => {
+      const k = Math.min(1, (t - t0) / 900);
+      setDigits(card, target * (1 - Math.pow(1 - k, 3)));
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+  const refreshDigits = () => document.querySelectorAll('.kpi').forEach((c) => setDigits(c, Number(c.dataset.v)));
+
+  /* Chart */
+  const svg = document.getElementById('chart');
+  const fig = document.getElementById('fig');
+  let lineLen = 0;
+  const drawChart = () => {
+    const W = fig.clientWidth, H = fig.clientHeight, L = 44, R = 46, T = 16, B = 30;
+    const lo = 93, hi = 97, x = (i) => L + (i / (HIST.length - 1)) * (W - L - R), y = (v) => T + (1 - (v - lo) / (hi - lo)) * (H - T - B);
+    const pts = HIST.map(([, v], i) => [x(i), y(v)]);
+    const d = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ');
+    const ticks = [93, 94, 95, 96, 97];
+    const small = W < 520;
+    svg.innerHTML = `
+      <defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2DD4BF" stop-opacity=".28"/><stop offset="1" stop-color="#2DD4BF" stop-opacity="0"/></linearGradient></defs>
+      ${ticks.map((t) => `<line x1="${L}" x2="${W - R}" y1="${y(t)}" y2="${y(t)}" stroke="rgba(237,242,247,.07)"/>${small && t % 2 ? '' : `<text x="${L - 8}" y="${y(t)}" dy=".32em" text-anchor="end" fill="#94A3B8" font-size="11" style="font-family:var(--f-mono)">${t}</text>`}`).join('')}
+      ${HIST.map(([m], i) => `<text x="${x(i)}" y="${H - 8}" text-anchor="middle" fill="#94A3B8" font-size="11" style="font-family:var(--f-mono)">${m}</text>`).join('')}
+      <line x1="${L}" x2="${W - R}" y1="${y(95)}" y2="${y(95)}" stroke="#EDF2F7" stroke-opacity=".5" stroke-dasharray="4 4"/>
+      <text x="${W - R + 6}" y="${y(95)}" dy=".32em" fill="#94A3B8" font-size="11" style="font-family:var(--f-mono)">95</text>
+      <path class="area" d="${d} L${x(HIST.length - 1)},${H - B} L${L},${H - B} Z" fill="url(#ga)"/>
+      <path class="line" id="ln" d="${d}"/>
+      ${pts.map((p, i) => `<circle cx="${p[0]}" cy="${p[1]}" r="${i === pts.length - 1 ? 5 : 3.5}" fill="${i === pts.length - 1 ? '#2DD4BF' : '#171F26'}" stroke="#2DD4BF" stroke-width="2"/>`).join('')}
+      <text x="${pts[pts.length - 1][0] + 10}" y="${pts[pts.length - 1][1]}" dy=".32em" fill="#EDF2F7" font-size="12" font-weight="600" style="font-family:var(--f-mono)">${fmt(96.4).replace('.', ',')}</text>`;
+    const ln = document.getElementById('ln');
+    lineLen = ln.getTotalLength();
+    ln.style.strokeDasharray = lineLen;
+    ln.style.strokeDashoffset = fig.closest('.card').classList.contains('in') ? 0 : lineLen;
+  };
+  const animateLine = () => {
+    const ln = document.getElementById('ln');
+    if (!ln) return;
+    if (reduce) { ln.style.strokeDashoffset = 0; return; }
+    ln.style.transition = 'none';
+    ln.style.strokeDashoffset = lineLen;
+    ln.getBoundingClientRect();
+    ln.style.transition = 'stroke-dashoffset 1.1s cubic-bezier(.22,1,.36,1) .2s';
+    ln.style.strokeDashoffset = 0;
+  };
+  const chartRO = new ResizeObserver(drawChart);
+  chartRO.observe(fig);
+
+  /* Reveal on scroll */
+  const revealIO = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      const el = e.target;
+      el.classList.add('in');
+      if (el.classList.contains('kpi')) countUp(el);
+      if (el.contains(fig)) animateLine();
+      revealIO.unobserve(el);
+    });
+  }, { threshold: 0.15 });
+  const observeAll = () => document.querySelectorAll('.rv').forEach((el) => revealIO.observe(el));
+  if (reduce) document.querySelectorAll('.rv').forEach((el) => el.classList.add('in'));
+  refreshDigits();
+  observeAll();
+
+  document.getElementById('replay').addEventListener('click', () => {
+    document.querySelectorAll('.rv').forEach((el) => el.classList.remove('in'));
+    document.querySelectorAll('.kpi').forEach((c) => setDigits(c, 0));
+    document.body.getBoundingClientRect();
+    requestAnimationFrame(observeAll);
+  });
+
+  /* Controls */
+  const label = () => {
+    const d = root.dataset;
+    return `${d.font.toUpperCase()} · ${d.surface.toUpperCase()} · ${d.digits === 'lcd' ? 'LCD' : 'MONO'}`;
+  };
+  const sync = () => {
+    document.getElementById('combo').textContent = label();
+    const f = FONTS[root.dataset.font];
+    document.getElementById('fontline').innerHTML = `<span>Judul: <b>${f[0]}</b></span><span>Teks: <b>${f[1]}</b></span><span>Angka &amp; label: <b>${f[2]}</b></span><span>KPI: <b>${root.dataset.digits === 'lcd' ? 'DSEG7 (LCD)' : f[0]}</b></span>`;
+    document.getElementById('lcdnote').hidden = root.dataset.digits !== 'lcd';
+    refreshDigits();
+    drawChart();
+    try { localStorage.setItem('p5-style-lab', JSON.stringify({ font: root.dataset.font, surface: root.dataset.surface, digits: root.dataset.digits })); } catch (e) {}
+  };
+  try {
+    const saved = JSON.parse(localStorage.getItem('p5-style-lab') || 'null');
+    if (saved) for (const k of ['font', 'surface', 'digits']) {
+      const inp = document.querySelector(`input[name="${k}"][value="${saved[k]}"]`);
+      if (inp) { inp.checked = true; root.dataset[k] = saved[k]; }
+    }
+  } catch (e) {}
+  document.querySelectorAll('.seg input').forEach((inp) => inp.addEventListener('change', () => { root.dataset[inp.name] = inp.value; sync(); }));
+  sync();
+
+  document.getElementById('copy').addEventListener('click', async (ev) => {
+    const btn = ev.currentTarget;
+    try { await navigator.clipboard.writeText(label()); btn.textContent = 'Tersalin ✓'; }
+    catch (e) { btn.textContent = 'Salin manual: ' + label(); }
+    setTimeout(() => { btn.textContent = 'Salin kode'; }, 2200);
+  });
+}
+</script>
+</body>
+</html>
