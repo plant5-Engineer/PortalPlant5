@@ -63,6 +63,20 @@ Portal memanggil `GET {VITE_KPI_API_URL}?period=monthly|quarterly|ytd` dan mengh
 Urutan *fallback*: LIVE → cache terakhir per periode (`localStorage`) → MOCK (selalu berlabel `MODE SIMULASI`).
 *Auto-refresh* 5 menit hanya aktif bila endpoint diatur, dan dijeda saat tab tidak terlihat.
 
+## Deploy ke GitHub Pages (pratinjau publik)
+
+Workflow `.github/workflows/deploy-pages.yml` membangun dan menerbitkan portal setiap ada push ke `main`.
+
+1. **Sekali saja:** buka repo → *Settings* → *Pages* → *Build and deployment* → *Source* pilih **GitHub Actions**.
+2. Gabungkan (*merge*) perubahan ke branch `main`. Workflow berjalan otomatis (lihat tab *Actions*, ±1–2 menit).
+3. Buka **https://plant5-engineer.github.io/PortalPlant5/**
+
+Untuk menjalankan ulang tanpa push: tab *Actions* → *Deploy to GitHub Pages* → *Run workflow*.
+
+> **Peringatan:** situs GitHub Pages dari repo public dapat dibuka **siapa pun di internet**. Jangan isi
+> `src/config/` dengan nama personel, nomor ekstensi, atau URL internal asli selama portal di-hosting di sini.
+> Tautan ke aplikasi intranet juga tidak akan terbuka dari luar jaringan kantor.
+
 ## Deploy ke intranet
 
 Build memakai *relative asset path* (`base: './'`), sehingga `dist/` dapat diletakkan di subpath
