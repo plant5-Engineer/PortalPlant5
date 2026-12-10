@@ -1,0 +1,39 @@
+/* Precision Telemetry — adaptation of the Atelier Vessa geometric DNA (PRD D.2) */
+:root {
+  /* Core Surfaces & Text */
+  --bg-canvas: #0F1419;                       /* Deep Slate */
+  --bg-surface: #171F26;                      /* Elevated Slate (Cards, Modals) */
+  --bg-raised: #1C252E;                       /* Hover / pressed surface */
+  --text-primary: #EDF2F7;                    /* 16.4:1 on canvas */
+  --text-secondary: #94A3B8;                  /* 7.2:1 on canvas, 6.5:1 on surface */
+  --border-hairline: rgba(237, 242, 247, 0.12);
+
+  /* Brand Accent */
+  --accent-primary: #2DD4BF;                  /* Clean Teal (Indices, Brackets, Active Focus) */
+
+  /* Semantic Status Layer (Industrial Telemetry) */
+  --status-ok: #34D399;                       /* ACTIVE, ON_TARGET, LIVE */
+  --status-warn: #F59E0B;                     /* MAINTENANCE, MOCK/CACHED, WARNING */
+  --status-err: #EF4444;                      /* CRITICAL, FETCH_ERROR — fills/borders */
+  --status-err-text: #F87171;                 /* Red for small text: #EF4444 is only 4.4:1 on surface */
+
+  /* Geometry & Typography */
+  --radius-base: 0px;
+  --font-display: 'Oswald', 'Arial Narrow', sans-serif;
+  --font-mono: 'Space Mono', monospace;
+  --font-sans: 'Inter', system-ui, sans-serif;
+
+  --header-h: 64px;
+
+  /* RGB channels for Tailwind opacity modifiers (e.g. border-ok/50) — keep in sync with hex above */
+  --rgb-canvas: 15 20 25;
+  --rgb-surface: 23 31 38;
+  --rgb-raised: 28 37 46;
+  --rgb-ink: 237 242 247;
+  --rgb-muted: 148 163 184;
+  --rgb-accent: 45 212 191;
+  --rgb-ok: 52 211 153;
+  --rgb-warn: 245 158 11;
+  --rgb-err: 239 68 68;
+  --rgb-err-text: 248 113 113;
+}
