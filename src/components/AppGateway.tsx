@@ -1,5 +1,6 @@
-import { apps } from '../lib/config';
-import { hostOf, safeHttpUrl } from '../lib/format';
+import { useKpi } from '../hooks/KpiFeedContext';
+import { apps, campaignConfig } from '../lib/config';
+import { hostOf, pad2, safeHttpUrl } from '../lib/format';
 import type { AppConfig } from '../types';
 import { StatusBadge } from './StatusBadge';
 import { useToast } from './Toast';
@@ -12,93 +13,121 @@ const TODAY = new Intl.DateTimeFormat('id-ID', {
   timeZone: 'Asia/Jakarta',
 });
 
-/** FR-02 — compact hero + 3-card quick-launch gateway (above the fold at 1280×720). */
-export function AppGateway() {
+/**
+ * FR-02 (v1.1) — hero tile of the bento: title + compact 3-app gateway.
+ * Shares the first screen with the KPI cluster.
+ */
+export function AppGateway({ className = '' }: { className?: string }) {
   const active = apps.filter((a) => a.status === 'ACTIVE').length;
   return (
-    <section id="gateway" aria-labelledby="gateway-title" className="border-b hair">
-      <div className="wrap pb-10 pt-6 sm:pt-8 lg:pb-12">
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-          <div>
-            <p className="kicker">
-              <span className="text-accent">◆</span> PLANT 05 — OPERATIONAL PORTAL
-            </p>
-            <h1
-              id="gateway-title"
-              className="mt-2 font-display text-[2.25rem] font-medium uppercase leading-[0.95] tracking-wide text-ink sm:text-5xl"
-            >
-              Reliability &amp; Maintenance <span className="text-accent">Hub</span>
-            </h1>
-          </div>
-          <dl className="grid grid-cols-2 gap-x-8 gap-y-1 font-mono text-[0.6875rem] uppercase tracking-[0.12em] lg:text-right">
-            <dt className="text-muted">Aplikasi aktif</dt>
-            <dd className="text-ink tabular-nums">
-              <span className={active === apps.length ? 'text-ok' : 'text-warn'}>{String(active).padStart(2, '0')}</span> / {String(apps.length).padStart(2, '0')}
-            </dd>
-            <dt className="text-muted">Hari ini</dt>
-            <dd className="text-ink">{TODAY.format(new Date())}</dd>
-          </dl>
+    <section
+      id="ringkasan"
+      aria-labelledby="gateway-title"
+      className={`tile tile-lg flex flex-col !p-6 sm:!p-7 ${className}`}
+    >
+      <p className="label !text-accent">◆ Plant 05 — Operational portal</p>
+      <h1 id="gateway-title" className="mt-3 font-display text-[2.25rem] font-semibold leading-[1.02] tracking-[-0.03em] text-ink sm:text-5xl xl:text-[3.4rem]">
+        Reliability &amp; Maintenance{' '}
+        <span className="bg-gradient-to-r from-accent to-[#5EEAD4] bg-clip-text text-transparent">Hub</span>
+      </h1>
+      <p className="mt-3 max-w-[46ch] text-[0.975rem] text-muted">
+        Satu pintu untuk tiga aplikasi pemeliharaan, telemetri kinerja, dan program kerja Plant 5.
+      </p>
+      <dl className="mt-4 flex flex-wrap gap-x-6 gap-y-1 font-mono text-xs">
+        <div className="flex gap-2">
+          <dt className="text-muted">Aplikasi aktif</dt>
+          <dd className="tabular-nums text-ink">
+            <span className={active === apps.length ? 'text-ok' : 'text-warn'}>{pad2(active)}</span> / {pad2(apps.length)}
+          </dd>
         </div>
+        <div className="flex gap-2">
+          <dt className="text-muted">Hari ini</dt>
+          <dd className="text-ink">{TODAY.format(new Date())}</dd>
+        </div>
+      </dl>
 
-        <ul className="mt-6 grid grid-cols-1 border-l border-t hair md:grid-cols-2 lg:grid-cols-3" aria-label="Aplikasi operasional">
-          {apps.map((app, i) => (
-            <li
-              key={app.id}
-              className={`border-b border-r hair ${i === apps.length - 1 && apps.length % 2 === 1 ? 'md:col-span-2 lg:col-span-1' : ''}`}
-            >
-              <AppCard app={app} total={apps.length} />
-            </li>
-          ))}
-        </ul>
-      </div>
+      <ul className="mt-5 grid grid-cols-1 gap-2.5" aria-label="Aplikasi operasional">
+        {apps.map((app) => (
+          <li key={app.id}>
+            <AppRow app={app} />
+          </li>
+        ))}
+      </ul>
+
+      <Snapshot />
     </section>
   );
 }
 
-function AppCard({ app, total }: { app: AppConfig; total: number }) {
+/** Management snapshot: KPI status counts + campaign progress (fills the hero tile under the gateway). */
+function Snapshot() {
+  const { phase, data } = useKpi();
+  const metrics = phase === 'ready' && data ? data.metrics : [];
+  const count = (s: string) => metrics.filter((m) => m.status === s).length;
+  const items = campaignConfig.items;
+  const done = items.filter((c) => c.status === 'COMPLETED').length;
+  const cells: { label: string; value: string; tone: string; href: string }[] = [
+    { label: 'KPI on target', value: metrics.length ? `${count('ON_TARGET')}/${metrics.length}` : '—', tone: 'text-ok', href: '#kpi' },
+    { label: 'KPI warning', value: metrics.length ? String(count('WARNING')) : '—', tone: 'text-warn', href: '#kpi' },
+    { label: 'KPI critical', value: metrics.length ? String(count('CRITICAL')) : '—', tone: 'text-err-text', href: '#kpi' },
+    { label: 'Program selesai', value: `${done}/${items.length}`, tone: 'text-accent', href: '#campaign' },
+  ];
+  return (
+    <div className="mt-6 lg:mt-auto lg:pt-6">
+      <p className="label">
+        Snapshot {data?.sourceMode === 'MOCK' ? <span className="text-warn">· data simulasi</span> : null}
+      </p>
+      <dl className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
+        {cells.map((c) => (
+          <a key={c.label} href={c.href} className="panel block px-3 py-2.5 transition-colors hover:border-accent/50">
+            <dt className="font-mono text-[0.6875rem] text-muted">{c.label}</dt>
+            <dd className={`mt-0.5 font-display text-2xl font-semibold tabular-nums ${c.tone}`}>{c.value}</dd>
+          </a>
+        ))}
+      </dl>
+    </div>
+  );
+}
+
+function AppRow({ app }: { app: AppConfig }) {
   const toast = useToast();
   const url = safeHttpUrl(app.url);
   const isActive = app.status === 'ACTIVE' && url !== null;
   const isMaint = app.status === 'MAINTENANCE';
 
   return (
-    <article className="group relative flex h-full flex-col bg-canvas p-5 transition-colors hover:bg-surface sm:p-6">
-      <span aria-hidden className={`absolute inset-x-0 top-0 h-[2px] ${isActive ? 'bg-accent/0 group-hover:bg-accent' : 'bg-warn/70'}`} />
-      <div className="flex items-start justify-between gap-3">
-        <p className="font-mono text-xs tracking-[0.14em]">
-          <span className="idx text-base font-bold">{app.index}</span>
-          <span className="text-muted"> / {String(total).padStart(2, '0')}</span>
-          <span className="ml-3 text-muted">{app.category}</span>
+    <article className="panel grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 gap-y-2 py-2.5 pl-4 pr-2.5 sm:grid-cols-[auto_minmax(0,1fr)_auto]">
+      <span className="idx text-sm">{app.index}</span>
+      <div className="min-w-0">
+        <h2 className="truncate text-[0.95rem] font-semibold text-ink" title={app.name}>{app.name}</h2>
+        <p className="mt-1 flex min-w-0 items-center gap-2 font-mono text-[0.6875rem] text-muted" title={url ?? app.url}>
+          {isMaint ? <StatusBadge tone="warn" label="Maintenance" /> : <StatusBadge tone="ok" label="Active" />}
+          <span className="truncate">
+            {app.category.charAt(0) + app.category.slice(1).toLowerCase()} · {url ? hostOf(url) : 'URL tidak valid'}
+          </span>
         </p>
-        {isMaint ? <StatusBadge tone="warn" label="MAINTENANCE" /> : <StatusBadge tone="ok" label="ACTIVE" />}
       </div>
-
-      <h2 className="mt-4 font-display text-2xl font-medium uppercase leading-tight tracking-wide text-ink">{app.name}</h2>
-      <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{app.description}</p>
-      <p className="mt-4 truncate font-mono text-[0.6875rem] text-muted" title={url ?? app.url}>
-        ↳ {url ? hostOf(url) : 'URL tidak valid di apps.config.json'}
-      </p>
-
-      <div className="mt-4 flex flex-wrap gap-2">
-        {isActive ? (
-          <a href={url!} target="_blank" rel="noopener noreferrer" className="btn-primary min-w-[11rem] flex-1 px-3">
-            [ BUKA APLIKASI ↗ ]
-            <span className="sr-only"> {app.name} (tab baru)</span>
-          </a>
-        ) : (
-          <button type="button" disabled className="btn min-w-[11rem] flex-1 px-3" aria-label={`${app.name}: dalam pemeliharaan`}>
-            [ DALAM PEMELIHARAAN ]
-          </button>
-        )}
+      <div className="col-span-2 flex justify-end gap-2 sm:col-span-1">
         <button
           type="button"
-          className="btn-ghost px-3"
+          className="btn-ghost min-h-[40px] px-3 text-xs"
           disabled={!url}
           onClick={() => url && toast.copy(url, 'URL')}
           aria-label={`Salin URL ${app.name}`}
+          title="Salin URL"
         >
-          [ SALIN URL ]
+          Salin
         </button>
+        {isActive ? (
+          <a href={url!} target="_blank" rel="noopener noreferrer" className="btn-primary min-h-[40px] px-3.5 text-[0.8125rem]">
+            Buka <span className="arr">↗</span>
+            <span className="sr-only"> {app.name} (tab baru)</span>
+          </a>
+        ) : (
+          <button type="button" disabled className="btn min-h-[40px] px-3.5 text-[0.8125rem]" aria-label={`${app.name}: dalam pemeliharaan`}>
+            Dalam pemeliharaan
+          </button>
+        )}
       </div>
     </article>
   );

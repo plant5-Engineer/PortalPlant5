@@ -10,8 +10,14 @@ export default {
       '2xl': '1536px',
       tv: '1920px', // Control Room / TV
     },
-    // Sharp brutalist corners everywhere (--radius-base: 0px)
-    borderRadius: { none: '0px', DEFAULT: '0px' },
+    // PRD v1.1 — "S2 Instrument" geometry
+    borderRadius: {
+      none: '0px',
+      sm: '8px',
+      DEFAULT: '12px', // buttons, inner panels
+      tile: '22px', // bento tiles
+      full: '9999px', // pills, badges
+    },
     extend: {
       colors: {
         canvas: 'rgb(var(--rgb-canvas) / <alpha-value>)',
@@ -27,9 +33,10 @@ export default {
         'err-text': 'rgb(var(--rgb-err-text) / <alpha-value>)',
       },
       fontFamily: {
-        display: ['Oswald', '"Arial Narrow"', 'sans-serif'],
-        mono: ['"Space Mono"', 'ui-monospace', 'monospace'],
-        sans: ['Inter', 'system-ui', 'sans-serif'],
+        display: ['"Sora Variable"', 'system-ui', 'sans-serif'],
+        mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace'],
+        sans: ['"Inter Variable"', 'system-ui', 'sans-serif'],
+        lcd: ['"DSEG7 Classic"', 'ui-monospace', 'monospace'],
       },
       maxWidth: { '7xl': '80rem' },
     },

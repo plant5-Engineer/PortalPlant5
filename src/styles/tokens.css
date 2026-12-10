@@ -1,31 +1,51 @@
-/* Precision Telemetry — adaptation of the Atelier Vessa geometric DNA (PRD D.2) */
+/* Precision Telemetry v1.1 — "F3 · S2 · LCD · Bento · Z6" (PRD v1.1, D.2) */
 :root {
   /* Core Surfaces & Text */
   --bg-canvas: #0F1419;                       /* Deep Slate */
-  --bg-surface: #171F26;                      /* Elevated Slate (Cards, Modals) */
-  --bg-raised: #1C252E;                       /* Hover / pressed surface */
+  --bg-surface: #171F26;                      /* Elevated Slate */
+  --bg-raised: #1C252E;
+  --tile-top: #1B252E;                        /* Tile gradient (top) */
+  --tile-bottom: #131A20;                     /* Tile gradient (bottom) */
+  --lcd-top: #07100E;                         /* LCD panel */
+  --lcd-bottom: #0B1613;
   --text-primary: #EDF2F7;                    /* 16.4:1 on canvas */
-  --text-secondary: #94A3B8;                  /* 7.2:1 on canvas, 6.5:1 on surface */
+  --text-secondary: #94A3B8;                  /* 7.2:1 on canvas, >=6:1 on tiles */
   --border-hairline: rgba(237, 242, 247, 0.12);
 
   /* Brand Accent */
-  --accent-primary: #2DD4BF;                  /* Clean Teal (Indices, Brackets, Active Focus) */
+  --accent-primary: #2DD4BF;
+  --accent-secondary: #5EEAD4;
 
-  /* Semantic Status Layer (Industrial Telemetry) */
-  --status-ok: #34D399;                       /* ACTIVE, ON_TARGET, LIVE */
-  --status-warn: #F59E0B;                     /* MAINTENANCE, MOCK/CACHED, WARNING */
-  --status-err: #EF4444;                      /* CRITICAL, FETCH_ERROR — fills/borders */
-  --status-err-text: #F87171;                 /* Red for small text: #EF4444 is only 4.4:1 on surface */
+  /* Semantic Status Layer — reserved for state, never decoration */
+  --status-ok: #34D399;
+  --status-warn: #F59E0B;
+  --status-err: #EF4444;                      /* fills / borders / glow */
+  --status-err-text: #F87171;                 /* small text (#EF4444 is 4.4:1 on surface) */
 
-  /* Geometry & Typography */
-  --radius-base: 0px;
-  --font-display: 'Oswald', 'Arial Narrow', sans-serif;
-  --font-mono: 'Space Mono', monospace;
-  --font-sans: 'Inter', system-ui, sans-serif;
+  /* Geometry */
+  --radius-tile: 22px;
+  --radius-btn: 12px;
+  --radius-pill: 9999px;
+  --gap-tile: 20px;
 
-  --header-h: 64px;
+  /* Light & motion */
+  --glow-rest: 0.28;                          /* faint teal edge on every tile */
+  --glow-status: 0.85;                        /* WARNING / CRITICAL / MAINTENANCE */
+  --zoom: 1.06;                               /* hovered tile (Z2 "Sedang 6%") */
+  --zoom-large: 1.027;                        /* large tiles: damped to avoid covering neighbours */
+  --zoom-nav: 1.08;                           /* nav shortcut links */
+  --dim-opacity: 0.5;                         /* non-hovered tiles while one is hovered */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 
-  /* RGB channels for Tailwind opacity modifiers (e.g. border-ok/50) — keep in sync with hex above */
+  /* Typography */
+  --font-display: 'Sora Variable', system-ui, sans-serif;
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --font-lcd: 'DSEG7 Classic', ui-monospace, monospace;
+
+  --header-h: 72px;
+
+  /* RGB channels for Tailwind opacity modifiers — keep in sync with hex above */
   --rgb-canvas: 15 20 25;
   --rgb-surface: 23 31 38;
   --rgb-raised: 28 37 46;

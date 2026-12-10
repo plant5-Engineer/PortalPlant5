@@ -56,28 +56,28 @@ export function Modal({ open, onClose, title, kicker, children }: Props) {
 
   return createPortal(
     <div className="fixed inset-0 z-[60]">
-      <div className="absolute inset-0 bg-black/70" onClick={onClose} aria-hidden data-testid="modal-backdrop" />
+      <div className="absolute inset-0 bg-black/70 backdrop-blur-[2px]" onClick={onClose} aria-hidden data-testid="modal-backdrop" />
       <div
         ref={panelRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className="absolute inset-y-0 right-0 flex w-full max-w-xl flex-col border-l border-hairline bg-surface [animation:drawer-in_180ms_ease-out] tv:max-w-3xl"
+        className="tile absolute inset-y-2 right-2 flex w-[calc(100%-1rem)] max-w-xl flex-col !p-0 [animation:drawer-in_220ms_cubic-bezier(.22,1,.36,1)] tv:max-w-3xl"
       >
-        <div className="flex items-start justify-between gap-4 border-b hair px-6 py-5">
+        <div className="flex items-start justify-between gap-4 border-b border-hairline px-6 py-5">
           <div className="min-w-0">
-            {kicker && <p className="kicker">{kicker}</p>}
-            <h2 id={titleId} className="mt-2 font-display text-2xl font-medium uppercase leading-tight tracking-wide text-ink">
+            {kicker && <p className="label">{kicker}</p>}
+            <h2 id={titleId} className="mt-2 font-display text-2xl font-semibold leading-tight tracking-tight text-ink">
               {title}
             </h2>
           </div>
           <button type="button" data-autofocus onClick={onClose} className="btn-ghost shrink-0 px-3" aria-label="Tutup detail">
-            [ ✕ ]
+            ✕
           </button>
         </div>
         <div className="flex-1 overflow-y-auto px-6 py-6">{children}</div>
-        <div className="border-t hair px-6 py-3 font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-muted">
-          ESC untuk menutup
+        <div className="border-t border-hairline px-6 py-3 font-mono text-xs text-muted">
+          Tekan Esc untuk menutup
         </div>
       </div>
     </div>,
