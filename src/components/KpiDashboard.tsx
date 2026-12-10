@@ -30,7 +30,7 @@ export function KpiCluster({ className = '' }: { className?: string }) {
   return (
     <section id="kpi" aria-labelledby="kpi-title" className={`grid grid-cols-1 gap-[var(--gap-tile)] sm:grid-cols-2 ${className}`}>
       {/* Control tile */}
-      <div className="tile tile-lg sm:col-span-2 !p-5" data-status={degraded ? 'warn' : undefined}>
+      <div className="tile tile-lg sm:col-span-2 !p-5 lg:!py-4" data-status={degraded ? 'warn' : undefined}>
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <p className="label">Monitoring pencapaian &amp; evaluasi kinerja</p>
@@ -41,7 +41,7 @@ export function KpiCluster({ className = '' }: { className?: string }) {
           {mode ? <StatusBadge {...SOURCE_META[mode]} pulse={mode === 'LIVE'} /> : <span className="label">—</span>}
         </div>
 
-        <div className="mt-4 flex flex-wrap items-center gap-2">
+        <div className="mt-4 flex flex-wrap items-center gap-2 lg:mt-3">
           <div role="radiogroup" aria-label="Periode KPI" className="seg">
             {PERIODS.map((p) => (
               <button key={p.id} type="button" role="radio" aria-checked={period === p.id} onClick={() => setPeriod(p.id)} className="seg-item">
@@ -63,7 +63,7 @@ export function KpiCluster({ className = '' }: { className?: string }) {
           </button>
         </div>
 
-        <dl className="mt-4 grid grid-cols-1 gap-x-4 gap-y-1 font-mono text-xs sm:grid-cols-3">
+        <dl className="mt-4 grid grid-cols-1 gap-x-4 lg:mt-3 gap-y-1 font-mono text-xs sm:grid-cols-3">
           <Meta label="Data per">{data?.lastUpdated ? formatDateTime(data.lastUpdated) : '—'}</Meta>
           <Meta label={mode === 'CACHED' ? 'Disimpan' : 'Diambil'}>{feed.obtainedAt ? formatDateTime(feed.obtainedAt) : '—'}</Meta>
           <Meta label="Auto-refresh">
@@ -72,9 +72,9 @@ export function KpiCluster({ className = '' }: { className?: string }) {
         </dl>
 
         {degraded && (
-          <div role="alert" className="mt-4 flex gap-3 rounded-xl border border-warn/60 bg-warn/[0.08] px-4 py-3">
+          <div role="alert" className="mt-4 flex gap-3 rounded-xl border border-warn/60 bg-warn/[0.08] px-4 py-3 lg:mt-3 lg:py-2.5">
             <span aria-hidden className="text-warn">▲</span>
-            <div className="text-sm">
+            <div className="text-sm lg:text-[0.8125rem] lg:leading-snug">
               <p className="font-semibold text-warn">
                 {mode === 'MOCK' ? 'Mode simulasi — bukan data kinerja aktual' : 'Data terakhir — bukan data real-time'}
               </p>
@@ -150,21 +150,41 @@ const lcdText = (v: number) => v.toFixed(1);
 function KpiTile({ metric, index }: { metric: KpiMetric; index: number }) {
   const meta = STATUS_META[metric.status];
   const [shown, setShown] = useState(0);
+  const shownRef = useRef(0);
+  const revealed = useRef(false);
   const raf = useRef(0);
 
-  const ref = useReveal<HTMLDivElement>(() => {
+  // Count from the currently displayed number to `to` (0 → value on first reveal,
+  // old → new value after a refresh). Reduced motion: jump straight to the value.
+  const animateTo = (to: number) => {
+    cancelAnimationFrame(raf.current);
+    const set = (v: number) => {
+      shownRef.current = v;
+      setShown(v);
+    };
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setShown(metric.value);
+      set(to);
       return;
     }
+    const from = shownRef.current;
     const start = performance.now();
     const tick = (t: number) => {
       const k = Math.min(1, (t - start) / 900);
-      setShown(metric.value * (1 - Math.pow(1 - k, 3)));
+      set(from + (to - from) * (1 - Math.pow(1 - k, 3)));
       if (k < 1) raf.current = requestAnimationFrame(tick);
     };
     raf.current = requestAnimationFrame(tick);
+  };
+
+  const ref = useReveal<HTMLDivElement>(() => {
+    revealed.current = true;
+    animateTo(metric.value);
   });
+  // Refresh / auto-refresh keeps this tile mounted: follow the new value (PR #2 review P1).
+  useEffect(() => {
+    if (revealed.current) animateTo(metric.value);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [metric.value]);
   useEffect(() => () => cancelAnimationFrame(raf.current), []);
 
   const text = lcdText(shown);
@@ -172,22 +192,22 @@ function KpiTile({ metric, index }: { metric: KpiMetric; index: number }) {
   return (
     <div ref={ref} className="reveal flex" style={{ ['--i' as string]: index }}>
     <article
-      className="tile flex min-h-[236px] flex-1 flex-col !p-5"
+      className="tile flex min-h-[236px] flex-1 flex-col !p-5 lg:min-h-0 lg:!px-5 lg:!py-3.5"
       data-status={meta.attr}
       aria-label={`${metric.label}: ${finalText.replace('.', ',')} ${metric.unit}, ${meta.label}`}
     >
-      <div className="flex min-h-[40px] items-start justify-between gap-2">
-        <h3 className="text-[0.875rem] font-semibold leading-snug text-ink">{metric.label}</h3>
+      <div className="flex min-h-[40px] items-start justify-between gap-2 lg:min-h-0">
+        <h3 className="text-[0.875rem] font-semibold leading-snug text-ink lg:text-[0.8125rem]">{metric.label}</h3>
         <StatusBadge tone={meta.tone} label={meta.label} />
       </div>
-      <div className="lcd mt-3 flex items-end justify-between gap-2" data-status={meta.attr}>
-        <span className="lcd-digits text-[2.6rem] sm:text-[2.75rem] tv:text-[3.25rem]" aria-hidden>
+      <div className="lcd mt-3 flex items-end justify-between gap-2 lg:mb-3 lg:mt-2.5 lg:!py-2.5" data-status={meta.attr}>
+        <span className="lcd-digits text-[2.6rem] sm:text-[2.75rem] lg:text-[2.25rem] tv:text-[3.25rem]" aria-hidden>
           <span className="lcd-ghost">{finalText.replace(/\d/g, '8')}</span>
           <span className="lcd-value">{text.padStart(finalText.length, '!')}</span>
         </span>
         <span className="lcd-unit pb-1 text-sm">{metric.unit}</span>
       </div>
-      <dl className="mt-auto grid grid-cols-2 gap-3 border-t border-hairline pt-3 font-mono text-[0.6875rem]">
+      <dl className="mt-auto grid grid-cols-2 gap-3 border-t border-hairline pt-3 lg:pt-2 font-mono text-[0.6875rem]">
         <div>
           <dt className="text-muted">Target</dt>
           <dd className="mt-0.5 text-sm tabular-nums text-ink">

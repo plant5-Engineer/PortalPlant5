@@ -110,8 +110,10 @@
     }
     .bento .tile:hover::after { opacity: 1; }
   }
-  .bento .tile:focus-within { transform: scale(var(--zk, var(--zoom))); z-index: 5; }
-  .bento .tile:focus-within::after { opacity: 1; }
+  /* Keyboard focus only: :focus-within would keep a tile zoomed after a mouse click
+     or a tap (focus stays on the button), i.e. a "stuck" hover (FR-08). */
+  .bento .tile:has(:focus-visible) { transform: scale(var(--zk, var(--zoom))); z-index: 5; }
+  .bento .tile:has(:focus-visible)::after { opacity: 1; }
 
   /* ---------- Inner panel (rows inside tiles) ---------- */
   .panel {
@@ -245,7 +247,7 @@
 
   /* ---------- Navigation pill ---------- */
   .nav-link {
-    @apply relative z-[1] inline-flex min-h-[40px] flex-none items-center rounded-full px-4 text-sm font-medium text-muted;
+    @apply relative z-[1] inline-flex min-h-[44px] flex-none items-center rounded-full px-4 sm:min-h-[40px] text-sm font-medium text-muted;
     transition: color 0.25s, transform 0.3s var(--ease-out);
   }
   .nav-link[aria-current='location'] { color: #06201c; }
@@ -288,6 +290,6 @@
     transition-delay: 0ms !important;
   }
   .reveal { opacity: 1; transform: none; }
-  .bento .tile:hover, .bento .tile:focus-within, .nav-link:hover { transform: none !important; }
+  .bento .tile:hover, .bento .tile:has(:focus-visible), .nav-link:hover { transform: none !important; }
   .fill { width: var(--p); }
 }

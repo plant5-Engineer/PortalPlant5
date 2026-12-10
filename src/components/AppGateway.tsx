@@ -26,7 +26,7 @@ export function AppGateway({ className = '' }: { className?: string }) {
       className={`tile tile-lg flex flex-col !p-6 sm:!p-7 ${className}`}
     >
       <p className="label !text-accent">◆ Plant 05 — Operational portal</p>
-      <h1 id="gateway-title" className="mt-3 font-display text-[2.25rem] font-semibold leading-[1.02] tracking-[-0.03em] text-ink sm:text-5xl xl:text-[3.4rem]">
+      <h1 id="gateway-title" className="mt-3 font-display text-[2.25rem] font-semibold leading-[1.02] tracking-[-0.03em] text-ink sm:text-5xl xl:text-[3.1rem]">
         Reliability &amp; Maintenance{' '}
         <span className="bg-gradient-to-r from-accent to-[#5EEAD4] bg-clip-text text-transparent">Hub</span>
       </h1>
@@ -46,7 +46,7 @@ export function AppGateway({ className = '' }: { className?: string }) {
         </div>
       </dl>
 
-      <ul className="mt-5 grid grid-cols-1 gap-2.5" aria-label="Aplikasi operasional">
+      <ul className="mt-5 grid grid-cols-1 gap-2.5 lg:mt-4" aria-label="Aplikasi operasional">
         {apps.map((app) => (
           <li key={app.id}>
             <AppRow app={app} />
@@ -73,13 +73,13 @@ function Snapshot() {
     { label: 'Program selesai', value: `${done}/${items.length}`, tone: 'text-accent', href: '#campaign' },
   ];
   return (
-    <div className="mt-6 lg:mt-auto lg:pt-6">
+    <div className="mt-5 lg:mt-4">
       <p className="label">
         Snapshot {data?.sourceMode === 'MOCK' ? <span className="text-warn">· data simulasi</span> : null}
       </p>
       <dl className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
         {cells.map((c) => (
-          <a key={c.label} href={c.href} className="panel block px-3 py-2.5 transition-colors hover:border-accent/50">
+          <a key={c.label} href={c.href} className="panel block px-3 py-2.5 lg:py-2 transition-colors hover:border-accent/50">
             <dt className="font-mono text-[0.6875rem] text-muted">{c.label}</dt>
             <dd className={`mt-0.5 font-display text-2xl font-semibold tabular-nums ${c.tone}`}>{c.value}</dd>
           </a>
@@ -110,7 +110,7 @@ function AppRow({ app }: { app: AppConfig }) {
       <div className="col-span-2 flex justify-end gap-2 sm:col-span-1">
         <button
           type="button"
-          className="btn-ghost min-h-[40px] px-3 text-xs"
+          className="btn-ghost min-h-[44px] px-3 text-xs lg:min-h-[40px]"
           disabled={!url}
           onClick={() => url && toast.copy(url, 'URL')}
           aria-label={`Salin URL ${app.name}`}
@@ -119,12 +119,12 @@ function AppRow({ app }: { app: AppConfig }) {
           Salin
         </button>
         {isActive ? (
-          <a href={url!} target="_blank" rel="noopener noreferrer" className="btn-primary min-h-[40px] px-3.5 text-[0.8125rem]">
+          <a href={url!} target="_blank" rel="noopener noreferrer" className="btn-primary min-h-[44px] px-3.5 lg:min-h-[40px] text-[0.8125rem]">
             Buka <span className="arr">↗</span>
             <span className="sr-only"> {app.name} (tab baru)</span>
           </a>
         ) : (
-          <button type="button" disabled className="btn min-h-[40px] px-3.5 text-[0.8125rem]" aria-label={`${app.name}: dalam pemeliharaan`}>
+          <button type="button" disabled className="btn min-h-[44px] px-3.5 lg:min-h-[40px] text-[0.8125rem]" aria-label={`${app.name}: dalam pemeliharaan`}>
             Dalam pemeliharaan
           </button>
         )}

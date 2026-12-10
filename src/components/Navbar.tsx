@@ -25,6 +25,7 @@ export function Navbar() {
     const link = list?.querySelector<HTMLAnchorElement>(`a[href="#${active}"]`);
     if (!list || !pill || !link) return;
     pill.style.width = `${link.offsetWidth}px`;
+    pill.style.height = `${link.offsetHeight}px`; // 44px on mobile, 40px from sm
     pill.style.transform = `translateX(${link.offsetLeft}px)`;
     // keep the active link visible when the list scrolls horizontally (mobile)
     if (list.scrollWidth > list.clientWidth) {
@@ -73,7 +74,7 @@ export function Navbar() {
       <div className="wrap">
         <nav
           aria-label="Navigasi utama"
-          className="flex h-14 items-center justify-between gap-4 rounded-[26px] border border-hairline bg-canvas/80 py-2 pl-5 pr-2 shadow-[0_14px_30px_-20px_#000] backdrop-blur-md"
+          className="flex h-[60px] items-center sm:h-14 justify-between gap-4 rounded-[26px] border border-hairline bg-canvas/80 py-2 pl-5 pr-2 shadow-[0_14px_30px_-20px_#000] backdrop-blur-md"
         >
           <a href="#ringkasan" className="hidden min-h-[44px] flex-none flex-col justify-center leading-none sm:flex">
             <span className="font-display text-base font-semibold tracking-tight text-ink">
